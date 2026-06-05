@@ -1,0 +1,35 @@
+# Python cache and test cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node / Vue dependencies and build output
+agent-console-vue/node_modules/
+agent-console-vue/dist/
+
+# Local runtime outputs
+runtime/
+trajectory_logs/
+*.log
+*.err.log
+
+# Local screenshots and generated review artifacts at repo root
+/*.png
+/*.webm
+/*.mp4
+
+# Local auth / machine-specific files
+lark_device_auth.json
+lark_auth_qr.png
+lark_config_init.out.log
+lark_config_init.err.log
+codex_exec_test_output.txt
+
+# Local copied tools and binaries
+tools/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

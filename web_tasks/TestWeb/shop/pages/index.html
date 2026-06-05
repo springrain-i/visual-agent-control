@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>训练商城 - 首页</title>
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <!-- 顶部导航栏 -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="../../index.html" class="btn-home"><i class="fas fa-th-large"></i> 主页</a>
+      <a href="index.html" class="logo">
+        <i class="fas fa-store"></i> 训练商城
+      </a>
+    </div>
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" placeholder="搜索商品..." onkeypress="handleSearchEnter(event)">
+    </div>
+    <div class="nav-icons">
+      <a href="cart.html" class="nav-icon">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </a>
+      <div class="nav-icon"><i class="fas fa-user"></i></div>
+    </div>
+  </nav>
+
+  <!-- 主内容区 -->
+  <div class="page-container">
+    <div class="home-header">
+      <h1>🛍️ 欢迎来到训练商城</h1>
+      <p>发现好物，享受购物乐趣</p>
+    </div>
+    
+    <h2 class="section-title">🔥 热门推荐</h2>
+    <div class="sort-bar">
+      <span class="sort-label">排序:</span>
+      <button class="sort-btn active" data-sort="default" onclick="sortProducts('default')">默认</button>
+      <button class="sort-btn" data-sort="price-asc" onclick="sortProducts('price-asc')">价格 ↑</button>
+      <button class="sort-btn" data-sort="price-desc" onclick="sortProducts('price-desc')">价格 ↓</button>
+    </div>
+    <div class="products-grid" id="homeProducts"></div>
+  </div>
+
+  <!-- Toast容器 -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- 脚本 -->
+  <script src="../js/db.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="home.js"></script>
+</body>
+</html>

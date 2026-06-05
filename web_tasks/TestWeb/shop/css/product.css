@@ -1,0 +1,58 @@
+/* ==================== 商品详情页样式 ==================== */
+
+.product-detail {
+  background: white; border-radius: 12px;
+  padding: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+.product-detail .back-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 16px; background: #f3f4f6;
+  border: none; border-radius: 8px;
+  font-size: 14px; cursor: pointer;
+  margin-bottom: 20px; transition: background 0.3s;
+}
+.product-detail .back-btn:hover { background: #e5e7eb; }
+.product-detail .content {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+.product-detail .image-section img {
+  width: 100%; border-radius: 12px;
+}
+.product-detail .info-section h1 {
+  font-size: 28px; margin-bottom: 12px;
+}
+.product-detail .price-tag {
+  font-size: 32px; color: #ef4444; font-weight: bold;
+  margin-bottom: 16px;
+}
+.product-detail .description {
+  font-size: 14px; color: #6b7280;
+  line-height: 1.6; margin-bottom: 20px;
+}
+.product-detail .specs-table {
+  width: 100%; border-collapse: collapse;
+  margin-bottom: 24px;
+}
+.product-detail .specs-table th,
+.product-detail .specs-table td {
+  padding: 10px; text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+.product-detail .specs-table th {
+  background: #f9fafb; font-weight: 600;
+  width: 120px;
+}
+.product-detail .add-cart-btn {
+  width: 100%; padding: 14px;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: white; border: none; border-radius: 8px;
+  font-size: 16px; font-weight: 600;
+  cursor: pointer; transition: transform 0.1s;
+}
+.product-detail .add-cart-btn:hover { transform: scale(1.02); }
+.product-detail .add-cart-btn:active { transform: scale(0.98); }
+
+@media (max-width: 768px) {
+  .product-detail .content { grid-template-columns: 1fr; }
+}

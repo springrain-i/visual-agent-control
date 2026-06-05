@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>企业邮箱 - Email Client</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/inbox.css">
+  <link rel="stylesheet" href="css/compose.css">
+  <link rel="stylesheet" href="css/read.css">
+</head>
+<body>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ==================== INBOX VIEW ==================== -->
+<div class="view active" id="inboxView">
+  <header class="inbox-header">
+    <div class="header-left">
+      <a href="../index.html" class="btn-home"><i class="fas fa-th-large"></i> 主页</a>
+      <div class="logo"><i class="fas fa-envelope"></i> 企业邮箱</div>
+    </div>
+    <div class="header-center">
+      <div class="toolbar" id="inboxToolbar">
+        <button class="btn-compose" id="btnCompose"><i class="fas fa-pen"></i> 写邮件</button>
+        <button class="btn-tool" id="btnReply" disabled><i class="fas fa-reply"></i> 回复</button>
+        <button class="btn-tool" id="btnForward" disabled><i class="fas fa-share"></i> 转发</button>
+        <button class="btn-tool" id="btnDelete" disabled><i class="fas fa-trash"></i> 删除</button>
+        <button class="btn-tool" id="btnMarkRead" disabled><i class="fas fa-envelope-open"></i> 标记已读</button>
+        <button class="btn-tool" id="btnMarkUnread" disabled><i class="fas fa-envelope"></i> 标记未读</button>
+        <div class="dropdown" id="moveDropdown">
+          <button class="btn-tool" id="btnMoveTo" disabled><i class="fas fa-folder"></i> 移动到 <i class="fas fa-caret-down"></i></button>
+          <div class="dropdown-menu" id="moveMenu">
+            <div class="dropdown-item" data-folder="inbox">收件箱</div>
+            <div class="dropdown-item" data-folder="sent">已发送</div>
+            <div class="dropdown-item" data-folder="draft">草稿箱</div>
+            <div class="dropdown-item" data-folder="spam">垃圾邮件</div>
+            <div class="dropdown-item" data-folder="trash">垃圾桶</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="搜索发件人/主题/内容...">
+      </div>
+    </div>
+  </header>
+
+  <div class="inbox-body">
+    <aside class="sidebar">
+      <div class="folder-list" id="folderList">
+        <div class="folder-item active" data-folder="inbox"><i class="fas fa-inbox"></i> 收件箱 <span class="badge" id="badgeInbox">0</span></div>
+        <div class="folder-item" data-folder="sent"><i class="fas fa-paper-plane"></i> 已发送 <span class="badge" id="badgeSent">0</span></div>
+        <div class="folder-item" data-folder="draft"><i class="fas fa-file-alt"></i> 草稿箱 <span class="badge" id="badgeDraft">0</span></div>
+        <div class="folder-item" data-folder="spam"><i class="fas fa-exclamation-triangle"></i> 垃圾邮件 <span class="badge" id="badgeSpam">0</span></div>
+        <div class="folder-item" data-folder="trash"><i class="fas fa-trash-alt"></i> 垃圾桶 <span class="badge" id="badgeTrash">0</span></div>
+      </div>
+    </aside>
+
+    <main class="email-list-area">
+      <div class="list-header">
+        <label class="select-all"><input type="checkbox" id="selectAllCheckbox"> <span>全选</span></label>
+        <div class="sort-controls">
+          <span>排序:</span>
+          <button class="sort-btn active" data-sort="time"><i class="fas fa-clock"></i> 时间</button>
+          <button class="sort-btn" data-sort="sender"><i class="fas fa-user"></i> 发件人</button>
+        </div>
+      </div>
+      <div class="email-list" id="emailList"></div>
+      <div class="pagination" id="pagination"></div>
+    </main>
+  </div>
+</div>
+
+<!-- ==================== COMPOSE VIEW ==================== -->
+<div class="view" id="composeView">
+  <header class="compose-header">
+    <button class="btn-back" id="btnBackFromCompose"><i class="fas fa-arrow-left"></i> 返回收件箱</button>
+    <h2 id="composeTitle">写邮件</h2>
+    <div><button class="btn-draft" id="btnSaveDraft"><i class="fas fa-save"></i> 存草稿</button></div>
+  </header>
+
+  <div class="compose-body">
+    <div class="compose-field">
+      <label>收件人</label>
+      <input type="text" id="composeTo" placeholder="多个邮箱用逗号分隔">
+    </div>
+    <div class="compose-field cc-field">
+      <div class="cc-toggle" id="ccToggle"><span>抄送 / 密送</span> <i class="fas fa-caret-down"></i></div>
+      <div class="cc-content" id="ccContent" style="display:none;">
+        <div class="compose-field"><label>抄送</label><input type="text" id="composeCc" placeholder="抄送邮箱"></div>
+        <div class="compose-field"><label>密送</label><input type="text" id="composeBcc" placeholder="密送邮箱"></div>
+      </div>
+    </div>
+    <div class="compose-field"><label>主题</label><input type="text" id="composeSubject" placeholder="邮件主题"></div>
+    <div class="compose-field attachment-field">
+      <label>附件</label>
+      <div class="attachment-area">
+        <label class="btn-attach" for="attachInput"><i class="fas fa-paperclip"></i> 添加附件</label>
+        <input type="file" id="attachInput" multiple style="display:none;">
+        <div class="attachment-list" id="attachmentList"></div>
+      </div>
+    </div>
+    <div class="compose-editor-area">
+      <div class="toolbar" id="composeToolbar">
+        <button data-cmd="bold" title="加粗"><i class="fas fa-bold"></i></button>
+        <button data-cmd="italic" title="斜体"><i class="fas fa-italic"></i></button>
+        <button data-cmd="underline" title="下划线"><i class="fas fa-underline"></i></button>
+        <button data-cmd="insertUnorderedList" title="无序列表"><i class="fas fa-list-ul"></i></button>
+        <button data-cmd="insertOrderedList" title="有序列表"><i class="fas fa-list-ol"></i></button>
+      </div>
+      <div class="editor-area" id="composeBody" contenteditable="true"></div>
+    </div>
+  </div>
+
+  <div class="compose-footer">
+    <button class="btn-cancel" id="btnCancelCompose">取消</button>
+    <button class="btn-send" id="btnSend"><i class="fas fa-paper-plane"></i> 发送</button>
+  </div>
+</div>
+
+<!-- ==================== READ VIEW ==================== -->
+<div class="view" id="readView">
+  <header class="read-header">
+    <button class="btn-back" id="btnBackFromRead"><i class="fas fa-arrow-left"></i> 返回</button>
+    <div class="nav-arrows">
+      <button class="btn-nav" id="btnPrevEmail" title="上一封"><i class="fas fa-chevron-up"></i></button>
+      <button class="btn-nav" id="btnNextEmail" title="下一封"><i class="fas fa-chevron-down"></i></button>
+    </div>
+  </header>
+
+  <div class="read-body">
+    <div class="email-head">
+      <h1 class="email-subject" id="readSubject"></h1>
+      <div class="email-meta">
+        <div class="meta-row"><span class="meta-label">发件人:</span><span class="meta-value" id="readFrom"></span></div>
+        <div class="meta-row"><span class="meta-label">收件人:</span><span class="meta-value" id="readTo"></span></div>
+        <div class="meta-row" id="readCcRow" style="display:none;"><span class="meta-label">抄送:</span><span class="meta-value" id="readCc"></span></div>
+        <div class="meta-row"><span class="meta-label">时间:</span><span class="meta-value" id="readTime"></span></div>
+      </div>
+    </div>
+    <div class="attachments-section" id="attachmentsSection" style="display:none;">
+      <h3><i class="fas fa-paperclip"></i> 附件</h3>
+      <div class="attachments-list" id="attachmentsList"></div>
+    </div>
+    <div class="email-content" id="readContent"></div>
+  </div>
+
+  <div class="read-footer">
+    <button class="btn-action" id="btnReplyFromRead"><i class="fas fa-reply"></i> 回复</button>
+    <button class="btn-action" id="btnReplyAllFromRead"><i class="fas fa-reply-all"></i> 回复全部</button>
+    <button class="btn-action" id="btnForwardFromRead"><i class="fas fa-share"></i> 转发</button>
+    <button class="btn-action btn-danger" id="btnDeleteFromRead"><i class="fas fa-trash"></i> 删除</button>
+    <div class="dropdown" id="markDropdown">
+      <button class="btn-action" id="btnMarkFromRead"><i class="fas fa-tag"></i> 标记为...</button>
+      <div class="dropdown-menu" id="markMenu">
+        <div class="dropdown-item" data-folder="inbox">收件箱</div>
+        <div class="dropdown-item" data-folder="spam">垃圾邮件</div>
+        <div class="dropdown-item" data-folder="trash">垃圾桶</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/db.js"></script>
+<script src="js/state.js"></script>
+<script src="js/views.js"></script>
+<script src="js/events.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+/* ==================== EDITOR ==================== */
+.editor-header {
+  background: white;
+  padding: 12px 24px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.btn-back {
+  padding: 8px 16px;
+  background: none;
+  border: none;
+  color: var(--gray-600);
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s;
+}
+.btn-back:hover { color: var(--blue); }
+.btn-save {
+  padding: 10px 24px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.3s;
+}
+.btn-save:hover { background: var(--primary-dark); }
+
+.editor-body {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px;
+}
+.title-input {
+  width: 100%;
+  padding: 12px 0;
+  border: none;
+  border-bottom: 2px solid var(--gray-200);
+  font-size: 28px;
+  font-weight: bold;
+  outline: none;
+  margin-bottom: 20px;
+  transition: border-color 0.3s;
+}
+.title-input:focus { border-bottom-color: var(--blue); }
+.title-input::placeholder { color: var(--gray-300); }
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+  padding: 8px;
+  background: var(--gray-50);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--gray-200);
+}
+.toolbar button {
+  padding: 8px 12px;
+  background: white;
+  border: 1px solid var(--gray-200);
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--gray-600);
+  font-size: 14px;
+  transition: all 0.2s;
+}
+.toolbar button:hover {
+  background: var(--gray-100);
+  color: var(--gray-800);
+}
+.toolbar button.active {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+
+/* Editor Area */
+.editor-area {
+  min-height: 300px;
+  padding: 16px;
+  border: 2px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  line-height: 1.8;
+  outline: none;
+  transition: border-color 0.3s;
+  background: white;
+}
+.editor-area:focus { border-color: var(--blue); }
+.editor-area:empty::before {
+  content: '开始输入内容...';
+  color: var(--gray-300);
+}
+.editor-area ul, .editor-area ol { padding-left: 24px; }
+
+/* Tag Selector */
+.tag-selector {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--gray-200);
+}
+.tag-selector-label {
+  font-size: 13px;
+  color: var(--gray-500);
+  margin-bottom: 10px;
+}
+.tag-options {
+  display: flex;
+  gap: 10px;
+}
+.tag-option {
+  padding: 8px 16px;
+  border: 2px solid var(--gray-200);
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+.tag-option:hover { border-color: var(--gray-300); }
+.tag-option.selected {
+  border-color: var(--primary);
+  background: #ecfdf5;
+  color: var(--primary-dark);
+}
+
+/* Delete Button */
+.editor-footer {
+  margin-top: 32px;
+  display: flex;
+  justify-content: flex-end;
+}
+.btn-delete {
+  padding: 10px 20px;
+  background: white;
+  border: 2px solid var(--red);
+  color: var(--red);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s;
+}
+.btn-delete:hover {
+  background: var(--red);
+  color: white;
+}

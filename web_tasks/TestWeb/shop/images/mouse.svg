@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="400" y2="300" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f7f3f0"/><stop offset="100%" stop-color="#ede6e0"/></linearGradient></defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <g transform="translate(200,145)" fill="none" stroke="#8b7d6b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="0" cy="15" rx="30" ry="20"/>
+    <path d="M-15,15 C-15,0 -10,-20 0,-30 C10,-20 15,0 15,15"/>
+    <line x1="-25" y1="15" x2="25" y2="15" opacity="0.3"/>
+  </g>
+</svg>

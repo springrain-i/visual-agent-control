@@ -1,0 +1,117 @@
+/* ==================== DETAIL VIEW ==================== */
+.detail-header {
+  background: white;
+  padding: 12px 24px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.btn-copy {
+  padding: 8px 16px;
+  background: white;
+  border: 2px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  color: var(--gray-600);
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
+}
+.btn-copy:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.btn-copy.copied {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.detail-body {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+.detail-title {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 16px;
+  color: var(--gray-800);
+}
+.detail-meta {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--gray-200);
+  font-size: 13px;
+  color: var(--gray-500);
+}
+.detail-meta .tag {
+  padding: 2px 12px;
+  border-radius: 12px;
+  background: var(--gray-100);
+}
+.detail-content {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--gray-700);
+  min-height: 200px;
+}
+.detail-content ul, .detail-content ol { padding-left: 24px; }
+.detail-content b, .detail-content strong { color: var(--gray-800); }
+
+.detail-footer {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--gray-200);
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.btn-edit {
+  padding: 12px 32px;
+  background: var(--blue);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.3s;
+}
+.btn-edit:hover { background: #2563eb; }
+
+/* ==================== TOAST ==================== */
+.toast-container {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.toast {
+  padding: 12px 24px;
+  background: var(--gray-800);
+  color: white;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  animation: fadeIn 0.3s ease, fadeOut 0.3s ease 2.5s forwards;
+  font-size: 14px;
+}
+.toast.success { background: var(--primary); }
+.toast.error { background: var(--red); }
+@keyframes fadeOut {
+  to { opacity: 0; transform: translateY(-10px); }
+}

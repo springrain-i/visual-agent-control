@@ -1,0 +1,60 @@
+/* ==================== RESET & BASE ==================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans SC', sans-serif;
+  background: #f8fafc;
+  color: #1e293b;
+  min-height: 100vh;
+}
+:root {
+  --primary: #10b981;
+  --primary-dark: #059669;
+  --blue: #3b82f6;
+  --red: #ef4444;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --shadow: 0 2px 8px rgba(0,0,0,0.08);
+  --shadow-lg: 0 4px 16px rgba(0,0,0,0.12);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+  from { transform: translateX(-20px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+.animate-fadeIn { animation: fadeIn 0.3s ease; }
+.animate-slideIn { animation: slideIn 0.3s ease; }
+
+/* ==================== VIEW CONTAINER ==================== */
+.view { display: none; min-height: 100vh; }
+.view.active { display: block; animation: fadeIn 0.3s ease; }
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 767px) {
+  .dashboard-body { flex-direction: column; padding: 16px; }
+  .sidebar { width: 100%; }
+  .tag-list { flex-direction: row; flex-wrap: wrap; }
+  .tag-item { flex: 1; justify-content: center; }
+  .search-box input { width: 160px; }
+  .search-box input:focus { width: 200px; }
+  .btn-new span { display: none; }
+  .editor-body, .detail-body { padding: 16px; }
+  .detail-title { font-size: 24px; }
+}

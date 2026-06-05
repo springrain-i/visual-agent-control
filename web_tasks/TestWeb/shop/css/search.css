@@ -1,0 +1,28 @@
+/* ==================== 搜索页样式 ==================== */
+
+.search-header {
+  background: white; border-radius: 12px;
+  padding: 20px; margin-bottom: 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+.search-header h2 {
+  font-size: 20px; margin-bottom: 8px;
+}
+.search-header .keyword {
+  color: #3b82f6; font-weight: bold;
+}
+.search-header .count {
+  color: #6b7280; font-size: 14px;
+}
+
+.no-results {
+  text-align: center; padding: 60px 20px;
+  background: white; border-radius: 12px;
+}
+.no-results i {
+  font-size: 64px; color: #d1d5db;
+  margin-bottom: 16px;
+}
+.no-results p {
+  color: #6b7280; font-size: 16px;
+}

@@ -1,0 +1,195 @@
+/* ==================== COMPOSE ==================== */
+.compose-header {
+  background: white;
+  padding: 12px 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.compose-header h2 {
+  font-size: 18px;
+  color: var(--gray-800);
+}
+.btn-back {
+  padding: 8px 14px;
+  background: none;
+  border: none;
+  color: var(--gray-600);
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s;
+}
+.btn-back:hover { color: var(--primary); }
+.btn-draft {
+  padding: 8px 16px;
+  background: white;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  color: var(--gray-600);
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+.btn-draft:hover { border-color: var(--gray-300); }
+
+.compose-body {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+.compose-field {
+  margin-bottom: 12px;
+}
+.compose-field label {
+  display: block;
+  font-size: 13px;
+  color: var(--gray-500);
+  margin-bottom: 4px;
+}
+.compose-field input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.compose-field input:focus { border-color: var(--primary); }
+
+/* CC/BCC Toggle */
+.cc-field { border: none; }
+.cc-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 13px;
+  color: var(--gray-500);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.cc-toggle:hover { color: var(--primary); }
+.cc-content { padding: 8px 0; }
+
+/* Attachment */
+.attachment-field label { margin-bottom: 8px; }
+.attachment-area {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.btn-attach {
+  padding: 8px 14px;
+  background: var(--gray-50);
+  border: 1px dashed var(--gray-300);
+  border-radius: var(--radius-sm);
+  color: var(--gray-600);
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+.btn-attach:hover { border-color: var(--primary); color: var(--primary); }
+.attachment-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.attachment-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: var(--gray-100);
+  border-radius: 16px;
+  font-size: 12px;
+  color: var(--gray-600);
+}
+.attachment-chip .remove-attach {
+  cursor: pointer;
+  color: var(--gray-400);
+  transition: color 0.2s;
+}
+.attachment-chip .remove-attach:hover { color: var(--red); }
+
+/* Editor Area */
+.compose-editor-area { margin-top: 12px; }
+.toolbar {
+  display: flex;
+  gap: 4px;
+  padding: 8px;
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  border-bottom: none;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+.toolbar button {
+  padding: 6px 10px;
+  background: white;
+  border: 1px solid var(--gray-200);
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--gray-600);
+  font-size: 13px;
+  transition: all 0.2s;
+}
+.toolbar button:hover { background: var(--gray-100); }
+.editor-area {
+  min-height: 250px;
+  padding: 16px;
+  border: 1px solid var(--gray-200);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  font-size: 14px;
+  line-height: 1.7;
+  outline: none;
+  background: white;
+}
+.editor-area:focus { border-color: var(--primary); }
+.editor-area:empty::before { content: '撰写邮件正文...'; color: var(--gray-300); }
+.editor-area ul, .editor-area ol { padding-left: 24px; }
+
+/* Footer */
+.compose-footer {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 16px 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.btn-send {
+  padding: 10px 28px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s;
+}
+.btn-send:hover { background: var(--primary-dark); }
+.btn-cancel {
+  padding: 10px 20px;
+  background: white;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  color: var(--gray-600);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-cancel:hover { border-color: var(--gray-300); }

@@ -1,0 +1,185 @@
+/* ==================== READ VIEW ==================== */
+.read-header {
+  background: white;
+  padding: 12px 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-arrows {
+  display: flex;
+  gap: 8px;
+}
+.btn-nav {
+  width: 32px;
+  height: 32px;
+  background: white;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  color: var(--gray-600);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.btn-nav:hover { border-color: var(--primary); color: var(--primary); }
+.btn-nav:disabled { opacity: 0.3; cursor: not-allowed; }
+
+.read-body {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px;
+}
+.email-head {
+  margin-bottom: 20px;
+}
+.email-subject {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--gray-800);
+  margin-bottom: 16px;
+}
+.email-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  background: var(--gray-50);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+}
+.meta-row {
+  display: flex;
+  gap: 8px;
+}
+.meta-label {
+  color: var(--gray-500);
+  min-width: 60px;
+}
+.meta-value {
+  color: var(--gray-700);
+}
+
+/* Attachments */
+.attachments-section {
+  margin-bottom: 20px;
+  padding: 16px;
+  background: var(--gray-50);
+  border-radius: var(--radius-sm);
+}
+.attachments-section h3 {
+  font-size: 14px;
+  color: var(--gray-600);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.attachments-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.attach-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: white;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  color: var(--gray-600);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.attach-item:hover { border-color: var(--primary); color: var(--primary); }
+.attach-item i { color: var(--gray-400); }
+.attach-size {
+  font-size: 11px;
+  color: var(--gray-400);
+}
+
+/* Email Content */
+.email-content {
+  padding: 20px;
+  background: white;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--gray-700);
+  min-height: 200px;
+}
+.email-content ul, .email-content ol { padding-left: 24px; }
+
+/* Read Footer */
+.read-footer {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px 24px 32px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.btn-action {
+  padding: 8px 16px;
+  background: white;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  color: var(--gray-600);
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+.btn-action:hover { border-color: var(--primary); color: var(--primary); }
+.btn-action.btn-danger:hover { border-color: var(--red); color: var(--red); }
+
+/* Dropdown in Read */
+#markDropdown { position: relative; z-index: 200; }
+#markMenu {
+  display: none;
+  position: fixed;
+  background: white;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  z-index: 1000;
+  min-width: 120px;
+}
+#markMenu.show { display: block; animation: fadeIn 0.15s ease; }
+
+/* ==================== TOAST ==================== */
+.toast-container {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.toast {
+  padding: 12px 24px;
+  background: var(--gray-800);
+  color: white;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  animation: fadeIn 0.25s ease, fadeOut 0.25s ease 2.5s forwards;
+  font-size: 14px;
+}
+.toast.success { background: var(--green); }
+.toast.error { background: var(--red); }
+@keyframes fadeOut {
+  to { opacity: 0; transform: translateY(-10px); }
+}

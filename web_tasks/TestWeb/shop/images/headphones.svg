@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="400" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f0f4f8"/>
+      <stop offset="100%" stop-color="#d9e2ec"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <!-- 耳机轮廓 -->
+  <g transform="translate(200,140)" fill="none" stroke="#627087" stroke-width="3" stroke-linecap="round">
+    <path d="M-45,-30 C-45,-65 45,-65 45,-30 L45,10 C45,25 35,35 25,35 L25,5 C25,-5 15,-15 5,-15 L-5,-15 C-15,-15 -25,-5 -25,5 L-25,35 C-35,35 -45,25 -45,10Z"/>
+    <rect x="-50" y="10" width="12" height="25" rx="6"/>
+    <rect x="38" y="10" width="12" height="25" rx="6"/>
+  </g>
+</svg>

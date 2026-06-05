@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qwen3-VL 网页智能体控制台</title>
+  <style>
+    :root {
+      --bg: #101513;
+      --panel: #161d1a;
+      --panel-2: #1d2622;
+      --panel-3: #f4f0e7;
+      --ink: #ecf7f1;
+      --ink-dark: #14211e;
+      --muted: #9fb0aa;
+      --muted-dark: #697772;
+      --line: rgba(180, 214, 204, .16);
+      --line-dark: #d7cec0;
+      --mint: #8bf2ce;
+      --teal: #0c7f72;
+      --amber: #e0ad4e;
+      --red: #f17f6e;
+      --blue: #75a7ff;
+      --shadow: 0 22px 60px rgba(0, 0, 0, .38);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, rgba(139, 242, 206, .045) 1px, transparent 1px),
+        linear-gradient(rgba(139, 242, 206, .035) 1px, transparent 1px),
+        radial-gradient(circle at 20% 0%, rgba(139, 242, 206, .12), transparent 34%),
+        var(--bg);
+      background-size: 28px 28px, 28px 28px, auto, auto;
+      font-family: "Aptos", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+      line-height: 1.55;
+    }
+
+    button, textarea {
+      font: inherit;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 340px minmax(0, 1fr);
+      gap: 18px;
+      min-height: 100vh;
+      padding: 18px;
+    }
+
+    .sidebar, .workspace {
+      min-height: calc(100vh - 36px);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(22, 29, 26, .92);
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .brand {
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand .eyebrow {
+      margin: 0 0 5px;
+      color: var(--mint);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", "Microsoft YaHei", serif;
+      font-size: 28px;
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .mode-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 14px 18px 0;
+    }
+
+    .chip {
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel-2);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .chip.active {
+      border-color: rgba(139, 242, 206, .56);
+      background: rgba(139, 242, 206, .12);
+      color: var(--mint);
+    }
+
+    .chat {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      padding: 16px 18px;
+    }
+
+    .msg {
+      padding: 12px 13px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--panel-2);
+      color: #eaf6f1;
+      font-size: 14px;
+    }
+
+    .msg.user {
+      border-color: rgba(139, 242, 206, .44);
+      background: rgba(139, 242, 206, .1);
+    }
+
+    .msg strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--mint);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .composer {
+      padding: 14px 18px 18px;
+      border-top: 1px solid var(--line);
+      background: rgba(13, 18, 16, .42);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 116px;
+      resize: vertical;
+      padding: 12px;
+      border: 1px solid rgba(139, 242, 206, .26);
+      border-radius: 10px;
+      outline: 0;
+      background: #0d1412;
+      color: #f7fff9;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    textarea:focus {
+      border-color: rgba(139, 242, 206, .72);
+      box-shadow: 0 0 0 3px rgba(139, 242, 206, .1);
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 44px 44px;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    button {
+      min-height: 42px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      cursor: pointer;
+      font-weight: 900;
+    }
+
+    .run {
+      background: var(--mint);
+      color: #06231f;
+    }
+
+    .ghost {
+      border-color: var(--line);
+      background: var(--panel-2);
+      color: #d9eee8;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      overflow: hidden;
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(13, 18, 16, .5);
+    }
+
+    .task-title {
+      min-width: 0;
+    }
+
+    .task-title span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    .task-title b {
+      display: block;
+      overflow: hidden;
+      color: #f6fff9;
+      font-size: 18px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .run-state {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .badge {
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--panel-2);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .badge.ok {
+      border-color: rgba(139, 242, 206, .48);
+      background: rgba(139, 242, 206, .12);
+      color: var(--mint);
+    }
+
+    .main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(320px, .65fr);
+      gap: 0;
+      min-height: 0;
+    }
+
+    .browser {
+      min-width: 0;
+      padding: 18px;
+      border-right: 1px solid var(--line);
+    }
+
+    .browser-shell {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #0a0f0d;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, .28);
+    }
+
+    .browser-bar {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      background: #101815;
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #ef6f61;
+    }
+
+    .dot:nth-child(2) { background: #e4b752; }
+    .dot:nth-child(3) { background: #64c77d; }
+
+    .url {
+      overflow: hidden;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #0b1210;
+      color: var(--muted);
+      font-size: 12px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .viewport {
+      position: relative;
+      overflow: hidden;
+      background: #edf2f5;
+      aspect-ratio: 16 / 9;
+    }
+
+    .viewport img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #edf2f5;
+    }
+
+    .step-fade {
+      animation: stepFade .22s ease-out;
+    }
+
+    @keyframes stepFade {
+      from { opacity: .45; transform: scale(.992); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .inspector {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      min-width: 0;
+      background: #111815;
+    }
+
+    .inspector-head {
+      padding: 16px 16px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .inspector-head span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .inspector-head b {
+      display: block;
+      color: var(--mint);
+      font-size: 20px;
+    }
+
+    .cards {
+      display: grid;
+      align-content: start;
+      gap: 12px;
+      overflow: auto;
+      padding: 16px;
+    }
+
+    .info-card {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--panel-2);
+    }
+
+    .info-card h3 {
+      margin: 0 0 8px;
+      color: var(--mint);
+      font-size: 13px;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+    }
+
+    .think {
+      color: #f4fff9;
+      font-size: 15px;
+    }
+
+    pre {
+      overflow-x: auto;
+      margin: 0;
+      color: #f4fff9;
+      font-family: Consolas, "SFMono-Regular", monospace;
+      font-size: 12px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .history {
+      display: grid;
+      gap: 7px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .history li {
+      padding: 8px 10px;
+      border: 1px solid rgba(180, 214, 204, .12);
+      border-radius: 8px;
+      color: #dceae4;
+      background: rgba(255, 255, 255, .025);
+      font-size: 13px;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 13px 18px 16px;
+      border-top: 1px solid var(--line);
+      background: rgba(13, 18, 16, .72);
+    }
+
+    .step-buttons {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(42px, 1fr));
+      gap: 7px;
+    }
+
+    .step-btn {
+      min-height: 38px;
+      border-color: var(--line);
+      background: var(--panel-2);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .step-btn.current {
+      border-color: rgba(139, 242, 206, .62);
+      background: rgba(139, 242, 206, .14);
+      color: var(--mint);
+    }
+
+    .progress {
+      overflow: hidden;
+      width: 160px;
+      height: 8px;
+      border-radius: 999px;
+      background: #0c1210;
+    }
+
+    .progress span {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, var(--mint), var(--amber));
+      transition: width .2s ease;
+    }
+
+    @media (max-width: 1100px) {
+      .app, .main {
+        grid-template-columns: 1fr;
+      }
+      .sidebar, .workspace {
+        min-height: auto;
+      }
+      .browser {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .timeline {
+        grid-template-columns: 1fr;
+      }
+      .progress {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .app { padding: 10px; }
+      .status, .mode-row { grid-template-columns: 1fr; }
+      .topbar { grid-template-columns: 1fr; }
+      .run-state { justify-content: flex-start; flex-wrap: wrap; }
+      .step-buttons { grid-template-columns: repeat(4, minmax(42px, 1fr)); }
+      .brand h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <p class="eyebrow">Qwen3-VL 网页智能体</p>
+        <h1>智能体控制台</h1>
+      </div>
+      <div class="mode-row">
+        <div class="chip active">理想输出回放</div>
+        <div class="chip">后续接真实模型</div>
+      </div>
+      <div class="chat" id="chat">
+        <div class="msg user">
+          <strong>用户</strong>
+          <span id="chatTask">打开商城，搜索 USB，进入商品详情页，并把商品加入购物车。</span>
+        </div>
+        <div class="msg">
+          <strong>智能体</strong>
+          <span>已就绪。我会观察浏览器画面，逐步思考，并调用 computer_use 动作。</span>
+        </div>
+      </div>
+      <div class="composer">
+        <textarea id="taskInput">打开商城，搜索 USB，进入商品详情页，并把商品加入购物车。</textarea>
+        <div class="actions">
+          <button class="run" id="runBtn">执行任务</button>
+          <button class="ghost" id="prevBtn" title="上一步">&lt;</button>
+          <button class="ghost" id="nextBtn" title="下一步">&gt;</button>
+        </div>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div class="task-title">
+          <span>当前用户提示词</span>
+          <b id="taskTitle">打开商城，搜索 USB，进入商品详情页，并把商品加入购物车。</b>
+        </div>
+        <div class="run-state">
+          <span class="badge" id="modeBadge">理想输出</span>
+          <span class="badge" id="stepBadge">第 0 / 7 步</span>
+          <span class="badge ok" id="successBadge">success=True</span>
+        </div>
+      </header>
+
+      <div class="main">
+        <section class="browser">
+          <div class="browser-shell">
+            <div class="browser-bar">
+              <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+              <div class="url" id="urlText">about:blank</div>
+              <span class="badge" id="actionBadge">open_url</span>
+            </div>
+            <div class="viewport">
+              <img id="screen" src="trajectory_logs/testweb_shop_usb_add_cart/step_000_visual.png" alt="智能体浏览器步骤截图">
+            </div>
+          </div>
+        </section>
+
+        <aside class="inspector">
+          <div class="inspector-head">
+            <span>模型步骤检查器</span>
+            <b id="stepTitle">第 0 步 - 打开网页</b>
+          </div>
+          <div class="cards">
+            <div class="info-card">
+              <h3>模型思考</h3>
+              <div class="think" id="thinkText"></div>
+            </div>
+            <div class="info-card">
+              <h3>工具调用</h3>
+              <pre id="toolCall"></pre>
+            </div>
+            <div class="info-card">
+              <h3>已执行历史</h3>
+              <ul class="history" id="history"></ul>
+            </div>
+            <div class="info-card">
+              <h3>当前页面说明</h3>
+              <pre>用户入口只是一句任务提示词。
+当前页面是理想输出回放壳：
+Codex 构造理想输出，AgentLoop 负责执行。
+后续只需要把 MockModelClient 换成真实 model_predict。</pre>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="timeline">
+        <button class="ghost" id="playBtn">播放回放</button>
+        <div class="step-buttons" id="stepButtons"></div>
+        <div class="progress"><span id="progressBar"></span></div>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    const steps = [
+      {
+        action: "open_url",
+        image: "trajectory_logs/testweb_shop_usb_add_cart/step_000_visual.png",
+        url: "about:blank -> TestWeb",
+        think: "The browser is blank, so I should open the TestWeb workbench first.",
+        tool: { name: "computer_use", arguments: { action: "open_url", url: "file:///D:/Code/NLP/final/web_tasks/TestWeb/index.html" } },
+        history: []
+      },
+      {
+        action: "left_click",
+        image: "trajectory_logs/testweb_shop_usb_add_cart/step_001_visual.png",
+        url: "file:///.../TestWeb/index.html",
+        think: "The workbench shows the ecommerce shop card. I should enter the shop module.",
+        tool: { name: "computer_use", arguments: { action: "left_click", coordinate: [246, 580] } },
+        history: ["open_url TestWeb workbench"]
+      },
+      {
+        action: "left_click",
+        image: "trajectory_logs/testweb_shop_usb_add_cart/step_002_visual.png",
+        url: "file:///.../TestWeb/shop/index.html",
+        think: "The shop homepage is open and the search box is visible in the navbar. I should focus it.",
+        tool: { name: "computer_use", arguments: { action: "left_click", coordinate: [561, 42] } },
+        history: ["open_url TestWeb workbench", "left_click [246, 580]"]
+      },
+      {
+        action: "type",
+        image: "trajectory_logs/testweb_shop_usb_add_cart/step_003_visual.png",
+        url: "file:///.../TestWeb/shop/index.html",
+        think: "The search input is focused. I should type the product keyword USB.",
+        tool: { name: "computer_use", arguments: { action: "type", text: "USB" } },
+        history: ["open_url TestWeb workbench", "left_click [246, 580]", "left_click [561, 42]"]
+      },
+      {
+        action: "key",
+        image: "trajectory_logs/testweb_shop_usb_add_cart/step_004_visual.png",
+        url: "file:///.../TestWeb/shop/index.html?q=USB",
+        think: "The keyword has been entered. I should press Enter to submit the search.",
+        tool: { name: "computer_use", arguments: { action: "key", keys: ["Enter"] } },
+        history: ["open_url TestWeb workbench", "left_click [246, 580]", "left_click [561, 42]", "type \"USB\""]
+      },
+      {
+        action: "left_click",
+        image: "trajectory_logs/testweb_shop_usb_add_cart/step_005_visual.png",
+        url: "file:///.../TestWeb/shop/search.html?q=USB",
+        think: "The search result page shows one matching product. I should click the view details button.",
+        tool: { name: "computer_use", arguments: { action: "left_click", coordinate: [157, 703] } },
+        history: ["open_url TestWeb workbench", "left_click [246, 580]", "left_click [561, 42]", "type \"USB\"", "key Enter"]
+      },
+      {
+        action: "left_click",
+        image: "trajectory_logs/testweb_shop_usb_add_cart/step_006_visual.png",
+        url: "file:///.../TestWeb/shop/pages/product.html?id=4",
+        think: "The USB-C charger detail page is open. I should click Add to Cart.",
+        tool: { name: "computer_use", arguments: { action: "left_click", coordinate: [722, 736] } },
+        history: ["open_url TestWeb workbench", "left_click [246, 580]", "left_click [561, 42]", "type \"USB\"", "key Enter", "left_click [157, 703]"]
+      },
+      {
+        action: "terminate",
+        image: "trajectory_logs/testweb_shop_usb_add_cart/step_007_visual.png",
+        url: "file:///.../TestWeb/shop/pages/product.html?id=4",
+        think: "The cart badge shows one item, so the task is complete.",
+        tool: { name: "computer_use", arguments: { action: "terminate", status: "success" } },
+        history: ["open_url TestWeb workbench", "left_click [246, 580]", "left_click [561, 42]", "type \"USB\"", "key Enter", "left_click [157, 703]", "left_click [722, 736]"]
+      }
+    ];
+
+    const el = {
+      taskInput: document.getElementById("taskInput"),
+      taskTitle: document.getElementById("taskTitle"),
+      chatTask: document.getElementById("chatTask"),
+      screen: document.getElementById("screen"),
+      urlText: document.getElementById("urlText"),
+      actionBadge: document.getElementById("actionBadge"),
+      stepBadge: document.getElementById("stepBadge"),
+      stepTitle: document.getElementById("stepTitle"),
+      thinkText: document.getElementById("thinkText"),
+      toolCall: document.getElementById("toolCall"),
+      history: document.getElementById("history"),
+      progressBar: document.getElementById("progressBar"),
+      stepButtons: document.getElementById("stepButtons"),
+      runBtn: document.getElementById("runBtn"),
+      playBtn: document.getElementById("playBtn"),
+      prevBtn: document.getElementById("prevBtn"),
+      nextBtn: document.getElementById("nextBtn"),
+      chat: document.getElementById("chat")
+    };
+
+    let currentStep = 0;
+    let timer = null;
+
+    const actionLabels = {
+      open_url: "打开",
+      left_click: "点击",
+      type: "输入",
+      key: "按键",
+      terminate: "终止"
+    };
+
+    function renderStep(index) {
+      currentStep = Math.max(0, Math.min(index, steps.length - 1));
+      const step = steps[currentStep];
+      el.screen.classList.remove("step-fade");
+      void el.screen.offsetWidth;
+      el.screen.src = step.image;
+      el.screen.classList.add("step-fade");
+      el.urlText.textContent = step.url;
+      el.actionBadge.textContent = actionLabel(step.action);
+      el.stepBadge.textContent = `第 ${currentStep} / ${steps.length - 1} 步`;
+      el.stepTitle.textContent = `第 ${currentStep} 步 - ${actionLabel(step.action)}`;
+      el.thinkText.textContent = step.think;
+      el.toolCall.textContent = JSON.stringify(step.tool, null, 2);
+      el.history.innerHTML = step.history.length
+        ? step.history.map((item, i) => `<li>${i + 1}. ${escapeHtml(item)}</li>`).join("")
+        : "<li>无。</li>";
+      el.progressBar.style.width = `${((currentStep + 1) / steps.length) * 100}%`;
+      document.querySelectorAll(".step-btn").forEach((button, i) => {
+        button.classList.toggle("current", i === currentStep);
+      });
+    }
+
+    function buildButtons() {
+      el.stepButtons.innerHTML = steps.map((step, index) => {
+        return `<button class="step-btn" data-step="${index}">${index}<br>${escapeHtml(actionLabel(step.action))}</button>`;
+      }).join("");
+      document.querySelectorAll(".step-btn").forEach(button => {
+        button.addEventListener("click", () => {
+          stopReplay();
+          renderStep(Number(button.dataset.step));
+        });
+      });
+    }
+
+    function syncTask() {
+      const task = el.taskInput.value.trim() || "打开商城，搜索 USB，进入商品详情页，并把商品加入购物车。";
+      el.taskTitle.textContent = task;
+      el.chatTask.textContent = task;
+    }
+
+    function startReplay() {
+      stopReplay();
+      syncTask();
+      renderStep(0);
+      addAgentMessage("开始理想输出回放。我会逐步展示每一步模型输出和浏览器动作。");
+      timer = setInterval(() => {
+        if (currentStep >= steps.length - 1) {
+          stopReplay();
+          addAgentMessage("任务完成。Success checker 结果：cartBadge=1，商品 id=4。");
+          return;
+        }
+        renderStep(currentStep + 1);
+      }, 1700);
+      el.playBtn.textContent = "暂停回放";
+    }
+
+    function stopReplay() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+      el.playBtn.textContent = "播放回放";
+    }
+
+    function addAgentMessage(text) {
+      const node = document.createElement("div");
+      node.className = "msg";
+      node.innerHTML = `<strong>智能体</strong><span>${escapeHtml(text)}</span>`;
+      el.chat.appendChild(node);
+      el.chat.scrollTop = el.chat.scrollHeight;
+    }
+
+    function actionLabel(action) {
+      return actionLabels[action] || action;
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    el.runBtn.addEventListener("click", startReplay);
+    el.playBtn.addEventListener("click", () => {
+      if (timer) stopReplay();
+      else startReplay();
+    });
+    el.prevBtn.addEventListener("click", () => {
+      stopReplay();
+      renderStep(currentStep - 1);
+    });
+    el.nextBtn.addEventListener("click", () => {
+      stopReplay();
+      renderStep(currentStep + 1);
+    });
+    el.taskInput.addEventListener("input", syncTask);
+
+    buildButtons();
+    renderStep(0);
+  </script>
+</body>
+</html>

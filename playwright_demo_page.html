@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Visual Agent Demo</title>
+  <style>
+    body { font-family: Segoe UI, sans-serif; margin: 48px; }
+    input, button { font-size: 18px; padding: 10px 12px; }
+    #result { margin-top: 24px; font-size: 20px; color: #07564f; }
+  </style>
+</head>
+<body>
+  <h1>Mock Search</h1>
+  <input id="search" placeholder="Search product" autofocus>
+  <button id="submit">Search</button>
+  <div id="result"></div>
+  <script>
+    document.getElementById("submit").onclick = () => {
+      const value = document.getElementById("search").value;
+      document.getElementById("result").textContent = "First product: " + value;
+      document.body.dataset.done = "yes";
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,471 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visual Agent 脚手架同步页</title>
+  <style>
+    :root {
+      --bg: #f3f0e8;
+      --paper: #fffdf8;
+      --ink: #14211e;
+      --muted: #65726e;
+      --line: #d8d0c3;
+      --deep: #08231f;
+      --deep2: #113b35;
+      --teal: #087d70;
+      --mint: #8bf2ce;
+      --amber: #d19b32;
+      --amber-soft: #fbefd9;
+      --red: #a92d2d;
+      --red-soft: #fff0ed;
+      --green: #166534;
+      --green-soft: #eef9f5;
+      --shadow: 0 18px 44px rgba(32, 28, 20, .12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, rgba(20, 33, 30, .045) 1px, transparent 1px),
+        linear-gradient(rgba(20, 33, 30, .035) 1px, transparent 1px),
+        var(--bg);
+      background-size: 28px 28px;
+      font-family: "Aptos", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, .95fr) minmax(420px, 1.05fr);
+      gap: 26px;
+      align-items: center;
+      padding: 30px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--deep), var(--deep2));
+      color: #f5fff9;
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--mint);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-family: Georgia, "Times New Roman", "Microsoft YaHei", serif;
+      font-size: 48px;
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #d9eee8;
+    }
+
+    .video-frame {
+      overflow: hidden;
+      border: 1px solid rgba(139, 242, 206, .36);
+      border-radius: 8px;
+      background: #071d1a;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, .32);
+    }
+
+    video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #071d1a;
+    }
+
+    .status {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .pill {
+      padding: 12px 14px;
+      border: 1px solid #b8d8d1;
+      border-radius: 8px;
+      background: var(--green-soft);
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .pill span {
+      display: block;
+      margin-top: 3px;
+      color: var(--teal);
+      font-size: 13px;
+    }
+
+    section {
+      margin-top: 22px;
+      padding: 24px 26px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(255, 253, 248, .94);
+      box-shadow: 0 12px 30px rgba(32, 28, 20, .08);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 23px;
+      line-height: 1.3;
+    }
+
+    h3 {
+      margin: 20px 0 8px;
+      color: var(--teal);
+      font-size: 17px;
+    }
+
+    .callout {
+      margin: 14px 0;
+      padding: 14px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fbf6ec;
+    }
+
+    .need-confirm {
+      border-color: #e7b4ab;
+      background: var(--red-soft);
+    }
+
+    .need-confirm strong { color: var(--red); }
+
+    .discussion {
+      border-color: #e5bd72;
+      background: var(--amber-soft);
+    }
+
+    .discussion strong { color: #8d5d11; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    figure {
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+    }
+
+    figcaption {
+      padding: 10px 12px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .flow-step {
+      min-height: 104px;
+      padding: 14px;
+      border: 1px solid #c7dad5;
+      border-radius: 8px;
+      background: #f1faf7;
+    }
+
+    .flow-step b {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--teal);
+    }
+
+    table {
+      width: 100%;
+      margin-top: 12px;
+      border-collapse: separate;
+      border-spacing: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th:last-child, td:last-child { border-right: 0; }
+    tr:last-child td { border-bottom: 0; }
+
+    th {
+      color: #f5fff9;
+      background: var(--deep);
+      font-weight: 900;
+    }
+
+    tbody tr:nth-child(even) td { background: #fbf6ec; }
+
+    pre {
+      overflow-x: auto;
+      margin: 12px 0;
+      padding: 14px 16px;
+      border: 1px solid #cfbf9e;
+      border-radius: 8px;
+      background: #162622;
+      color: #f4fff9;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    code {
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #efe8da;
+      font-family: Consolas, "SFMono-Regular", monospace;
+      font-size: .92em;
+    }
+
+    pre code {
+      padding: 0;
+      background: transparent;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    .ok { color: var(--green); font-weight: 900; }
+    .warn { color: #8d5d11; font-weight: 900; }
+
+    .paths {
+      display: grid;
+      gap: 8px;
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .paths li {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbf6ec;
+      word-break: break-all;
+    }
+
+    @media (max-width: 960px) {
+      .hero, .gallery, .flow, .status { grid-template-columns: 1fr; }
+      .page { padding: 16px; }
+      .hero, section { padding: 20px; }
+      h1 { font-size: 34px; }
+      table { display: block; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Visual Agent Scaffold Review</p>
+        <h1>效果 / 疑问 / 实现</h1>
+        <p>这页用于给组内同步 SQX 侧 agent loop 当前完成情况。这里明确区分三件事：现在已经能执行理想输出；真实模型调用接口仍需要确认；用户入口理论上应该只是自然语言任务提示词。</p>
+        <div class="status">
+          <div class="pill">演示任务<span>TestWeb 商城：搜索 USB 并加入购物车</span></div>
+          <div class="pill">运行结果<span class="ok">success=True, cartBadge=1</span></div>
+          <div class="pill">当前性质<span class="warn">理想输出驱动，不是真实模型推理</span></div>
+          <div class="pill">待确认点<span class="warn">真实 model_predict 输入接口</span></div>
+        </div>
+      </div>
+      <div class="video-frame">
+        <video src="trajectory_logs/testweb_shop_usb_add_cart/video/testweb_shop_usb_add_cart_visual_slow.webm" controls muted preload="metadata"></video>
+      </div>
+    </header>
+
+    <section>
+      <h2>1. 视觉展示效果</h2>
+      <p>录屏里最重要的是让老师能看懂“模型在想什么”和“模型下一步做了什么”。因此 overlay 分成两层：左上角展示 step/action/think，点击位置用圆环和 CLICK 标签标出；输入、按键、终止等动作在底部弹出动作提示。</p>
+      <div class="gallery">
+        <figure>
+          <img src="trajectory_logs/testweb_shop_usb_add_cart/step_001_visual.png" alt="点击商城入口的可视化截图">
+          <figcaption>点击动作：顶部显示模型 think，目标坐标用脉冲圆环和 CLICK 标签标出。</figcaption>
+        </figure>
+        <figure>
+          <img src="trajectory_logs/testweb_shop_usb_add_cart/step_003_visual.png" alt="输入 USB 的可视化截图">
+          <figcaption>输入动作：顶部显示推理内容，底部显示 <code>type "USB"</code>。</figcaption>
+        </figure>
+      </div>
+      <div class="flow">
+        <div class="flow-step"><b>Step 0</b>打开 TestWeb 工作台。</div>
+        <div class="flow-step"><b>Step 1-2</b>点击电商入口，再点击搜索框。</div>
+        <div class="flow-step"><b>Step 3-4</b>输入 USB，并按 Enter 搜索。</div>
+        <div class="flow-step"><b>Step 5-7</b>打开商品详情，加入购物车，终止任务。</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. 当前必须讲清楚的疑问</h2>
+      <div class="callout need-confirm">
+        <strong>需要确认：模型推理阶段的调用接口还没有完全定死。</strong>
+        <p>飞书文档已经说明了概念输入：当前网页截图、用户任务、历史动作、输出格式要求；也给了 Qwen3-VL messages 示例。但它还没有明确成工程接口，例如 <code>model_predict(image_path, task, history, prompt)</code> 是否就是最终约定，history 的精确字段、system prompt 放哪里、是否传 action schema、是否由模型侧还是 agent 侧渲染 prompt，都还需要和 WH 确认。</p>
+      </div>
+      <div class="callout discussion">
+        <strong>当前 demo 的关键前提：Codex 构造的是一批理想模型输出。</strong>
+        <p>这次不是 Qwen3-VL 真的看图推理，而是我让 Codex 根据 WH 文档里的输出格式、TestWeb 页面内容和任务目标，手工构造了一组预期的 <code>&lt;think&gt;</code> + <code>&lt;tool_call&gt;</code> 输出。然后我们的 Python agent loop 解析这些输出，并用 Playwright 执行动作。</p>
+      </div>
+      <div class="callout discussion">
+        <strong>讨论时可以点出的真实用户入口：用户理论上只输入任务提示词。</strong>
+        <p>例如用户只输入下面这句话，截图、history、schema、prompt 渲染都应该由 agent loop 自动完成，而不是让用户手写 JSONL。</p>
+        <pre><code>Open the shop, search for USB, open the product detail page, and add the product to the cart.</code></pre>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. 区分三种格式，避免混淆</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>格式</th>
+            <th>用途</th>
+            <th>当前状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>用户提示词</td>
+            <td>正式 demo/真实测试时，人类只输入自然语言任务。</td>
+            <td class="ok">我们的 agent loop 已支持以 <code>AgentTask.instruction</code> 作为入口。</td>
+          </tr>
+          <tr>
+            <td>推理阶段模型输入</td>
+            <td>agent loop 每一步把截图、任务、history、schema 渲染给 Qwen3-VL。</td>
+            <td class="warn">需要和 WH 确认最终函数签名与 message 渲染边界。</td>
+          </tr>
+          <tr>
+            <td>训练数据 JSONL</td>
+            <td>训练/评测/标注用，一行一个 step，包含 gold <code>target</code> 和可选 <code>thought</code>。</td>
+            <td>已在飞书“数据格式”文档中定义得比较明确。</td>
+          </tr>
+          <tr>
+            <td>模型输出格式</td>
+            <td>Qwen3-VL 输出 <code>&lt;think&gt;</code> + <code>&lt;tool_call&gt;</code>，执行器只解析 tool call。</td>
+            <td class="ok">当前 parser/executor 已按此实现。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>推理阶段建议接口草案，需要确认</h3>
+      <pre><code>def model_predict(
+    image_path: str,
+    task: str,
+    history: list[dict],
+    prompt: str
+) -> str:
+    """Return Qwen3-VL raw output: &lt;think&gt;...&lt;/think&gt; + &lt;tool_call&gt;...&lt;/tool_call&gt;"""</code></pre>
+
+      <h3>每一步实际给模型看的内容，应接近这样</h3>
+      <pre><code>Image:
+trajectory_logs/testweb_shop_usb_add_cart/step_003.png
+
+Text:
+Task:
+Open the shop, search for USB, open the product detail page, and add the product to the cart.
+
+Previous actions:
+1. open_url "file:///.../TestWeb/index.html"
+2. left_click at [246, 580]
+3. left_click at [561, 42]
+
+Available actions:
+- open_url(url)
+- left_click(coordinate)
+- type(text)
+- scroll(pixels)
+- wait(time)
+- key(keys)
+- terminate(status)
+
+Given the current screenshot, output a short &lt;think&gt;...&lt;/think&gt; and the next computer_use tool call.</code></pre>
+    </section>
+
+    <section>
+      <h2>4. 本次实际做了什么</h2>
+      <p>本次验证的不是模型能力，而是执行链路。我们把“理想模型输出”喂给 agent loop，验证从解析到执行再到 success checker 的闭环是否可用。</p>
+      <pre><code>Codex 根据任务和网页内容构造理想输出
+  -> MockModelClient 返回 &lt;think&gt; + &lt;tool_call&gt;
+  -> parser 解析 JSON action
+  -> ActionVisualizer 展示 think 和动作
+  -> ActionExecutor 用 Playwright 执行动作
+  -> success checker 判断最终页面状态</code></pre>
+
+      <h3>理想输出示例</h3>
+      <pre><code>&lt;think&gt;
+The workbench shows the ecommerce shop card. I should enter the shop module.
+&lt;/think&gt;
+
+&lt;tool_call&gt;
+{"name":"computer_use","arguments":{"action":"left_click","coordinate":[246,580]}}
+&lt;/tool_call&gt;</code></pre>
+
+      <h3>验证结果</h3>
+      <pre><code>python run_testweb_expected_demo.py
+success=True
+failure_reason=None
+final_url=file:///D:/Code/NLP/final/web_tasks/TestWeb/shop/pages/product.html?id=4
+cart_badge=1
+log_path=trajectory_logs\testweb_shop_usb_add_cart\run_log.json
+video_path=trajectory_logs\testweb_shop_usb_add_cart\video\testweb_shop_usb_add_cart_visual_slow.webm</code></pre>
+    </section>
+
+    <section>
+      <h2>5. 我们的具体实现</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>模块</th>
+            <th>职责</th>
+            <th>当前状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>AgentLoop</code></td><td>observe -> predict -> parse -> visualize -> execute -> log。</td><td class="ok">已完成</td></tr>
+          <tr><td><code>ActionExecutor</code></td><td>把标准 action 映射到 Playwright 页面操作。</td><td class="ok">已完成</td></tr>
+          <tr><td><code>tool_call_parser</code></td><td>解析 <code>&lt;think&gt;</code> 和 <code>&lt;tool_call&gt;</code>，校验动作合法性。</td><td class="ok">已完成</td></tr>
+          <tr><td><code>ActionVisualizer</code></td><td>页面 overlay 展示模型 think 与动作标记。</td><td class="ok">已完成</td></tr>
+          <tr><td><code>MockModelClient</code></td><td>在真实 <code>model_predict</code> 到位前模拟 Qwen3 输出。</td><td class="ok">已完成</td></tr>
+          <tr><td><code>FunctionModelClient</code></td><td>后续适配 WH 提供的真实模型接口。</td><td class="warn">接口边界仍需确认</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
